@@ -1,0 +1,19 @@
+{
+  "name": "SIDDH FITNESS OS",
+  "short_name": "SiddhOS",
+  "description": "BUILD. TRACK. EVOLVE. Simple, mobile-friendly personal bodybuilding, nutrition, lifestyle, and performance management OS.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FFF9EB",
+  "theme_color": "#5D0D18",
+  "orientation": "portrait-primary",
+  "categories": ["health", "fitness", "lifestyle"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
