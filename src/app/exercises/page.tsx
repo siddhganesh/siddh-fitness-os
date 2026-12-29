@@ -75,11 +75,33 @@ export default function ExerciseLibraryPage() {
       fd.append('image', photoFile);
       fd.append('hint', photoHint);
       const res = await fetch('/api/identify-machine', { method: 'POST', body: fd });
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok || !contentType.includes('application/json')) throw new Error('Static fallback');
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Identification failed');
       setIdentifyResult(data);
     } catch {
-      pushToast('Could not identify photo', 'error');
+      const hint = photoHint.trim().toLowerCase();
+      const matches = allExercises
+        .filter(
+          (ex) =>
+            hint &&
+            (ex.name.toLowerCase().includes(hint) ||
+              ex.equipment.toLowerCase().includes(hint) ||
+              ex.primaryMuscles.some((m) => m.toLowerCase().includes(hint)))
+        )
+        .slice(0, 6);
+      setIdentifyResult({
+        mode: 'manual-assist',
+        machineName: hint ? `Matches for "${photoHint}"` : 'Select closest machine below',
+        confidence: 0,
+        setupTip:
+          'Static hosting mode uses manual keyword confirmation. Pick the matching exercise below to inspect setup & safety cues.',
+        matches: (matches.length > 0 ? matches : allExercises.slice(0, 6)).map((m) => ({
+          id: m.id,
+          name: m.name,
+          equipment: m.equipment,
+        })),
+      });
     } finally {
       setIdentifying(false);
     }

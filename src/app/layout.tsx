@@ -24,14 +24,16 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const assetPrefix = process.env.GITHUB_PAGES === 'true' ? '/siddh-fitness-os' : '';
+
 export const metadata: Metadata = {
   title: 'SIDDH FITNESS OS — BUILD. TRACK. EVOLVE.',
   description:
     'Private personal bodybuilding, progressive overload, nutrition, lifestyle, recovery, and 2028 natural bodybuilding competition preparation OS for Siddh.',
-  manifest: '/manifest.webmanifest',
+  manifest: `${assetPrefix}/manifest.webmanifest`,
   icons: {
-    icon: '/icon.svg',
-    apple: '/icon.svg',
+    icon: `${assetPrefix}/icon.svg`,
+    apple: `${assetPrefix}/icon.svg`,
   },
   appleWebApp: {
     capable: true,

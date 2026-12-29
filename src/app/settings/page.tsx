@@ -24,8 +24,13 @@ export default function SettingsPage() {
 
   useEffect(() => {
     fetch('/api/status')
-      .then((r) => r.json())
-      .then((d) => setStatus({ aiConfigured: d.aiConfigured, visionConfigured: d.visionConfigured }))
+      .then((r) => {
+        if (!r.ok || !(r.headers.get('content-type') || '').includes('application/json')) return null;
+        return r.json();
+      })
+      .then((d) => {
+        if (d) setStatus({ aiConfigured: Boolean(d.aiConfigured), visionConfigured: Boolean(d.visionConfigured) });
+      })
       .catch(() => undefined);
   }, []);
 

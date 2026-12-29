@@ -5,6 +5,7 @@ import { Send, Sparkles, Trash2 } from 'lucide-react';
 import { useApp } from '@/components/providers/app-providers';
 import { Badge, Button, Card, Input, PageHeader } from '@/components/ui/primitives';
 import { generateId } from '@/lib/utils';
+import { buildLocalCoachReply } from '@/lib/local-coach';
 
 const QUICK_PROMPTS = [
   'How should I structure vegetarian meals around my classes & 7:20 PM gym?',
@@ -36,31 +37,32 @@ export default function AICoachPage() {
     const todayProtein = todayMeals.reduce((s, m) => s + m.proteinG, 0);
     const todayWaterMl = state.waterLogs.filter((w) => w.logDate === today).reduce((s, w) => s + w.amountMl, 0);
 
+    const coachCtx = {
+      name: state.profile.name,
+      currentWeightKg: state.profile.currentWeightKg,
+      targetWeight1Kg: state.profile.targetWeight1Kg,
+      targetWeight2Kg: state.profile.targetWeight2Kg,
+      dailyCalorieTarget: state.profile.dailyCalorieTarget,
+      dailyProteinTargetG: state.profile.dailyProteinTargetG,
+      recentSessionsCount: state.sessions.filter((s) => s.status === 'completed').length,
+      todayCalories,
+      todayProtein,
+      todayWaterMl,
+      lastSleepHours: state.sleepLogs[0]?.durationHours ?? null,
+      language: state.profile.language,
+    };
+
     setLoading(true);
     try {
       const res = await fetch('/api/coach', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          prompt: trimmed,
-          context: {
-            name: state.profile.name,
-            currentWeightKg: state.profile.currentWeightKg,
-            targetWeight1Kg: state.profile.targetWeight1Kg,
-            targetWeight2Kg: state.profile.targetWeight2Kg,
-            dailyCalorieTarget: state.profile.dailyCalorieTarget,
-            dailyProteinTargetG: state.profile.dailyProteinTargetG,
-            recentSessionsCount: state.sessions.filter((s) => s.status === 'completed').length,
-            todayCalories,
-            todayProtein,
-            todayWaterMl,
-            lastSleepHours: state.sleepLogs[0]?.durationHours ?? null,
-            language: state.profile.language,
-          },
-        }),
+        body: JSON.stringify({ prompt: trimmed, context: coachCtx }),
       });
+      if (!res.ok) throw new Error('Static mode fallback');
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) throw new Error('Static mode fallback');
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Coach unavailable');
       appendCoachMessage({
         id: generateId(),
         role: 'assistant',
@@ -69,7 +71,13 @@ export default function AICoachPage() {
         source: data.source || 'local-engine',
       });
     } catch {
-      pushToast('Could not reach coach service', 'error');
+      appendCoachMessage({
+        id: generateId(),
+        role: 'assistant',
+        content: buildLocalCoachReply(trimmed, coachCtx),
+        createdAt: new Date().toISOString(),
+        source: 'local-engine',
+      });
     } finally {
       setLoading(false);
     }

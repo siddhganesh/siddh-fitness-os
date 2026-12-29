@@ -187,7 +187,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       window.addEventListener('online', handleOnline);
       window.addEventListener('offline', handleOffline);
 
-      if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
+      if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production' && !window.location.hostname.endsWith('github.io')) {
         navigator.serviceWorker.register('/sw.js').catch(() => undefined);
       }
       return () => {
