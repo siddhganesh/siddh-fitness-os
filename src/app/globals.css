@@ -1,26 +1,264 @@
 @import "tailwindcss";
 
+/*
+ * SIDDH FITNESS OS — Design Tokens
+ * Palette inspired by:
+ *   Vanilla Custard: #FFF9EB
+ *   Misty Sage:      #9FB2AC
+ *   Bloodstone:      #5D0D18
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+
+  /* Raw Light tokens — DEFAULT primary aesthetic */
+  --bg-primary-light: #FFF9EB;
+  --bg-secondary-light: #F2F5F3;
+  --bg-card-light: #FFFFFF;
+  --bg-elevated-light: #E6ECE9;
+  --border-light: rgba(93, 13, 24, 0.11);
+  --border-strong-light: rgba(159, 178, 172, 0.65);
+  --text-primary-light: #2B1115;
+  --text-secondary-light: #4D5E59;
+  --accent-primary-light: #5D0D18;
+  --accent-primary-ink-light: #FFF9EB;
+  --accent-secondary-light: #9FB2AC;
+  --accent-secondary-ink-light: #5D0D18;
+
+  /* Raw Dark tokens — Optional complementary Bloodstone dark mode */
+  --bg-primary-dark: #180B0D;
+  --bg-secondary-dark: #211013;
+  --bg-card-dark: #2B1519;
+  --bg-elevated-dark: #381C21;
+  --border-dark: rgba(255, 249, 235, 0.10);
+  --border-strong-dark: rgba(159, 178, 172, 0.28);
+  --text-primary-dark: #FFF9EB;
+  --text-secondary-dark: #BCC9C4;
+  --accent-primary-dark: #FFF9EB;
+  --accent-primary-ink-dark: #5D0D18;
+  --accent-secondary-dark: #9FB2AC;
+  --accent-secondary-ink-dark: #180B0D;
+
+  /* Active semantic tokens (default Light: Vanilla Custard + Misty Sage + Bloodstone) */
+  --bg-primary: var(--bg-primary-light);
+  --bg-secondary: var(--bg-secondary-light);
+  --bg-card: var(--bg-card-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --border-subtle: var(--border-light);
+  --border-strong: var(--border-strong-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --accent-primary: var(--accent-primary-light);
+  --accent-primary-ink: var(--accent-primary-ink-light);
+  --accent-secondary: var(--accent-secondary-light);
+  --accent-secondary-ink: var(--accent-secondary-ink-light);
+
+  --status-success: #2F6F4E;
+  --status-warning: #A16207;
+  --status-error: #8F1D2C;
+
+  accent-color: var(--accent-primary);
+  scrollbar-color: rgba(159, 178, 172, 0.65) transparent;
+}
+
+/* Override mapping from <meta name="color-scheme"> */
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --bg-primary: var(--bg-primary-light);
+  --bg-secondary: var(--bg-secondary-light);
+  --bg-card: var(--bg-card-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --border-subtle: var(--border-light);
+  --border-strong: var(--border-strong-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --accent-primary: var(--accent-primary-light);
+  --accent-primary-ink: var(--accent-primary-ink-light);
+  --accent-secondary: var(--accent-secondary-light);
+  --accent-secondary-ink: var(--accent-secondary-ink-light);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --bg-primary: var(--bg-primary-dark);
+  --bg-secondary: var(--bg-secondary-dark);
+  --bg-card: var(--bg-card-dark);
+  --bg-elevated: var(--bg-elevated-dark);
+  --border-subtle: var(--border-dark);
+  --border-strong: var(--border-strong-dark);
+  --text-primary: var(--text-primary-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --accent-primary: var(--accent-primary-dark);
+  --accent-primary-ink: var(--accent-primary-ink-dark);
+  --accent-secondary: var(--accent-secondary-dark);
+  --accent-secondary-ink: var(--accent-secondary-ink-dark);
+  --status-success: #79B694;
+  --status-warning: #E0B262;
+  --status-error: #E58C97;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-card: var(--bg-card);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent-lime: var(--accent-primary);
+  --color-accent-lime-ink: var(--accent-primary-ink);
+  --color-accent-cyan: var(--accent-secondary);
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-error: var(--status-error);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+  border-color: var(--border-subtle);
+}
+
+html,
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-barlow-condensed), var(--font-inter), sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background-color: color-mix(in srgb, var(--bg-card) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+}
+
+.accent-ring {
+  border-color: color-mix(in srgb, var(--accent-primary) 26%, transparent);
+  box-shadow: 0 12px 30px -18px rgba(93, 13, 24, 0.22);
+}
+
+/* Native <dialog> scroll containment & backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 1.25rem;
+  padding: 0;
+  max-width: min(92vw, 32rem);
+  width: 100%;
+  margin: auto;
+  box-shadow: 0 24px 64px -16px rgba(43, 17, 21, 0.35);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(43, 17, 21, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+/* Responsive data table wrapper */
+.os-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border-radius: 1rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.os-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.os-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+.os-table tbody td,
+.os-table tbody th {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.os-table tbody tr:last-child td,
+.os-table tbody tr:last-child th {
+  border-bottom: none;
+}
+
+.os-table tbody tr:hover td,
+.os-table tbody tr:hover th {
+  background: color-mix(in srgb, var(--bg-elevated) 55%, transparent);
+}
+
+/* Legacy scrollbar fallback */
+@supports not (scrollbar-color: auto) {
+  * {
+    scrollbar-width: auto;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgba(159, 178, 172, 0.65);
+    border-radius: 9999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: no-preference) {
+  .animate-live-pulse {
+    animation: live-pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.85); }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
